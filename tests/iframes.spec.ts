@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('iframes', () => {
+test.describe('iframes', { tag: '@external' }, () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('https://testpages.eviltester.com/pages/embedded-pages/iframes/');
   });

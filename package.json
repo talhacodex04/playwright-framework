@@ -2,7 +2,10 @@
   "name": "playwright-framework",
   "version": "1.0.0",
   "description": "Playwright and TypeScript end-to-end test automation framework",
-  "scripts": {},
+  "scripts": {
+    "test:internal": "playwright test --grep-invert @external",
+    "test:external": "playwright test --grep @external"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/talhacodex04/playwright-framework.git"

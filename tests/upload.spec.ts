@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test('uploading a general file shows the results page', async ({ page }) => {
+test('uploading a general file shows the results page', { tag: '@external' }, async ({ page }) => {
   await page.goto('https://testpages.eviltester.com/pages/files/file-upload/');
 
   await page.locator('#fileinput').setInputFiles('tests/data/sample.txt');
