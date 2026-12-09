@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('confirm dialog', () => {
+test.describe('confirm dialog', { tag: '@external' }, () => {
     test.beforeEach(async ({ page }) => {
         await page.goto('https://testpages.eviltester.com/pages/basics/alerts-javascript/');
     });
