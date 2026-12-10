@@ -1,8 +1,6 @@
-import { test, expect } from '@playwright/test';
-import { LoginPage } from './pages/LoginPage';
+import { test, expect } from './fixtures';
 
-test('user can complete a purchase', async ({ page }) => {
-  const loginPage = new LoginPage(page);
+test('user can complete a purchase', async ({ page, loginPage }) => {
 
   await test.step('log in and add a product', async () => {
     await loginPage.goto();

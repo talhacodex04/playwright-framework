@@ -1,8 +1,6 @@
-import { test, expect } from '@playwright/test';
-import { LoginPage } from './pages/LoginPage';
+import { test, expect } from './fixtures';
 
-test('products can be sorted by price from low to high', async ({ page }) => {
-    const loginPage = new LoginPage(page);
+test('products can be sorted by price from low to high', async ({ page, loginPage }) => {
     await loginPage.goto();
     await loginPage.login('standard_user', 'secret_sauce');
     await expect(page).toHaveURL(/inventory\.html/);
