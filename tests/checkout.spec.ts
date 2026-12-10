@@ -1,11 +1,12 @@
 import { test, expect } from '@playwright/test';
+import { LoginPage } from './pages/LoginPage';
 
 test('user can complete a purchase', async ({ page }) => {
+  const loginPage = new LoginPage(page);
+
   await test.step('log in and add a product', async () => {
-    await page.goto('/');
-    await page.getByTestId('username').fill('standard_user');
-    await page.getByTestId('password').fill('secret_sauce');
-    await page.getByTestId('login-button').click();
+    await loginPage.goto();
+    await loginPage.login('standard_user', 'secret_sauce');
     await expect(page).toHaveURL(/inventory\.html/);
     await page.getByTestId('add-to-cart-sauce-labs-backpack').click();
   });
