@@ -1,11 +1,8 @@
 import { test, expect } from './fixtures';
 
-test('user can complete a purchase', async ({ page, loginPage }) => {
+test('user can complete a purchase', async ({ loggedInPage: page }) => {
 
   await test.step('log in and add a product', async () => {
-    await loginPage.goto();
-    await loginPage.login('standard_user', 'secret_sauce');
-    await expect(page).toHaveURL(/inventory\.html/);
     await page.getByTestId('add-to-cart-sauce-labs-backpack').click();
   });
 
