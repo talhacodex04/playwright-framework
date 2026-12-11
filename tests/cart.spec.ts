@@ -1,13 +1,7 @@
 import { test, expect } from './fixtures';
 
 test.describe('cart', () => {
-    test.beforeEach(async ({ page, loginPage }) => {
-        await loginPage.goto();
-        await loginPage.login('standard_user', 'secret_sauce');
-        await expect(page).toHaveURL(/inventory\.html/);
-    });
-    
-    test('adding a product shows it in the cart', async ({ page }) => {
+    test('adding a product shows it in the cart', async ({ loggedInPage: page }) => {
         await page.getByTestId('add-to-cart-sauce-labs-backpack').click();
         await expect(page.getByTestId('shopping-cart-badge')).toHaveText('1');
         await page.getByTestId('shopping-cart-link').click();
@@ -16,7 +10,7 @@ test.describe('cart', () => {
         await expect(page.getByTestId('inventory-item-name')).toContainText('Sauce Labs Backpack');
     });
 
-    test('removing a product empties the cart', async ({ page }) => {
+    test('removing a product empties the cart', async ({ loggedInPage: page }) => {
         await page.getByTestId('add-to-cart-sauce-labs-backpack').click();
         await expect(page.getByTestId('shopping-cart-badge')).toHaveText('1');
         await page.getByTestId('shopping-cart-link').click();
