@@ -1,13 +1,13 @@
 import { test, expect } from './fixtures';
 
-test('user can complete a purchase', async ({ loggedInPage: page }) => {
+test('user can complete a purchase', async ({ loggedInPage: page, inventoryPage }) => {
 
-  await test.step('log in and add a product', async () => {
-    await page.getByTestId('add-to-cart-sauce-labs-backpack').click();
+  await test.step('add a product', async () => {
+    await inventoryPage.addProduct('sauce-labs-backpack');
   });
 
   await test.step('open the cart and start checkout', async () => {
-    await page.getByTestId('shopping-cart-link').click();
+    await inventoryPage.openCart();
     await expect(page.getByTestId('title')).toHaveText('Your Cart');
     await page.getByTestId('checkout').click();
   });
