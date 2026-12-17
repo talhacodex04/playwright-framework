@@ -2,12 +2,14 @@ import { test as base, expect, Page } from '@playwright/test';
 import { LoginPage } from './pages/LoginPage';
 import { InventoryPage } from './pages/InventoryPage';
 import { CartPage } from './pages/CartPage';
+import { CheckoutPage } from './pages/CheckoutPage';
 
 type MyFixtures = {
   loginPage: LoginPage;
   loggedInPage: Page;
   inventoryPage: InventoryPage;
   cartPage: CartPage;
+  checkoutPage: CheckoutPage;
 };
 
 export const test = base.extend<MyFixtures>({
@@ -28,6 +30,10 @@ export const test = base.extend<MyFixtures>({
 
   cartPage: async ({ loggedInPage }, use) => {
     await use(new CartPage(loggedInPage));
+  },
+
+  checkoutPage: async ({ loggedInPage }, use) => {
+    await use(new CheckoutPage(loggedInPage));
   },
 });
 
