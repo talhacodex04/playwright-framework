@@ -14,10 +14,10 @@ export class CartPage {
   }
 
   async removeProduct(productId: string) {
-    this.page.getByTestId(`remove-${productId}`).click();
+    await this.page.getByTestId(`remove-${productId}`).click();
   }
 
   async startCheckout() {
-    this.checkoutButton.click();
+    await this.checkoutButton.click();
   }
 }

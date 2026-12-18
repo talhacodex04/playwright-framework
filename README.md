@@ -7,6 +7,7 @@ End-to-end test automation framework built with Playwright and TypeScript, with 
 - [x] Playwright + TypeScript project setup
 - [x] CI on every push and pull request (GitHub Actions)
 - [x] Fixtures and page objects
+- [x] Linting and type checking
 - [ ] API testing and network mocking
 - [ ] Authentication with reusable storage state
 - [ ] Sharded runs with a merged report
@@ -55,6 +56,13 @@ npm run test:external                  # tests that use third-party test pages
 npm run test:smoke                     # critical checks only
 npm run test:regression                # full regression suite
 npx playwright show-report             # open the last HTML report
+```
+
+### Code quality
+
+```bash
+npm run lint                           # Check code style and common mistakes (for example, a missing await)
+npm run typecheck                      # Check TypeScript types without building
 ```
 
 ## Project structure
