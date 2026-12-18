@@ -6,7 +6,9 @@
     "test:internal": "playwright test --grep-invert @external",
     "test:external": "playwright test --grep @external",
     "test:smoke": "playwright test --grep @smoke",
-    "test:regression": "playwright test --grep @regression"
+    "test:regression": "playwright test --grep @regression",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
   },
   "repository": {
     "type": "git",
@@ -21,8 +23,13 @@
   },
   "homepage": "https://github.com/talhacodex04/playwright-framework#readme",
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.6",
-    "dotenv": "^18.0.10"
+    "dotenv": "^18.0.10",
+    "eslint": "^10.17.0",
+    "eslint-plugin-playwright": "^2.12.3",
+    "typescript": "6.0",
+    "typescript-eslint": "^8.76.0"
   }
 }
