@@ -34,6 +34,16 @@ npm ci
 npx playwright install
 ```
 
+## Configuration
+
+Settings are read from a `.env` file. Create it from the example:
+
+```bash
+cp .env.example .env
+```
+
+`BASE_URL` is optional. It defaults to `https://www.saucedemo.com`.
+
 ## Run tests
 
 ```bash
