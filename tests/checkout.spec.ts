@@ -1,6 +1,9 @@
 import { test, expect } from './fixtures';
+import { createCustomer } from './factories/customer';
 
 test('user can complete a purchase', { tag: ['@smoke', '@regression'] }, async ({ inventoryPage, cartPage, checkoutPage }) => {
+
+  const customer = createCustomer();
 
   await test.step('add a product', async () => {
     await inventoryPage.addProduct('sauce-labs-backpack');
@@ -14,7 +17,7 @@ test('user can complete a purchase', { tag: ['@smoke', '@regression'] }, async (
 
   await test.step('fill in the customer details', async () => {
     await expect(checkoutPage.title).toHaveText('Checkout: Your Information');
-    await checkoutPage.fillCustomerDetails('Test', 'User', '12345');
+    await checkoutPage.fillCustomerDetails(customer.firstName, customer.lastName, customer.postalCode);
   });
 
   await test.step('finish the order', async () => {
