@@ -1,7 +1,7 @@
 import { test, expect } from './fixtures';
 
-test.describe('cart', () => {
-    test('adding a product shows it in the cart', async ({ loggedInPage: page, inventoryPage, cartPage }) => {
+test.describe('cart', { tag: '@regression' }, () => {
+    test('adding a product shows it in the cart', { tag: '@smoke' }, async ({ inventoryPage, cartPage }) => {
         await inventoryPage.addProduct('sauce-labs-backpack');
         await expect(inventoryPage.cartBadge).toHaveText('1');
         await inventoryPage.openCart();
@@ -9,7 +9,7 @@ test.describe('cart', () => {
         await expect(cartPage.itemNames).toContainText('Sauce Labs Backpack');
     });
 
-    test('removing a product empties the cart', async ({ loggedInPage: page, inventoryPage, cartPage }) => {
+    test('removing a product empties the cart', async ({ inventoryPage, cartPage }) => {
         await inventoryPage.addProduct('sauce-labs-backpack');
         await expect(inventoryPage.cartBadge).toHaveText('1');
         await inventoryPage.openCart();

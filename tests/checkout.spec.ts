@@ -1,6 +1,6 @@
 import { test, expect } from './fixtures';
 
-test('user can complete a purchase', async ({ inventoryPage, cartPage, checkoutPage }) => {
+test('user can complete a purchase', { tag: ['@smoke', '@regression'] }, async ({ inventoryPage, cartPage, checkoutPage }) => {
 
   await test.step('add a product', async () => {
     await inventoryPage.addProduct('sauce-labs-backpack');

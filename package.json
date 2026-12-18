@@ -4,7 +4,9 @@
   "description": "Playwright and TypeScript end-to-end test automation framework",
   "scripts": {
     "test:internal": "playwright test --grep-invert @external",
-    "test:external": "playwright test --grep @external"
+    "test:external": "playwright test --grep @external",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression"
   },
   "repository": {
     "type": "git",
