@@ -67,6 +67,8 @@ npm run lint                           # Check code style and common mistakes (f
 npm run typecheck                      # Check TypeScript types without building
 ```
 
+A pre-commit hook runs ESLint on staged files and the type check before each commit.
+
 ## Project structure
 
 - `tests/` test specs

@@ -8,7 +8,11 @@
     "test:smoke": "playwright test --grep @smoke",
     "test:regression": "playwright test --grep @regression",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{ts,mjs}": "eslint"
   },
   "repository": {
     "type": "git",
@@ -30,6 +34,8 @@
     "dotenv": "^18.0.10",
     "eslint": "^10.17.0",
     "eslint-plugin-playwright": "^2.12.3",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
     "typescript": "6.0",
     "typescript-eslint": "^8.76.0"
   }
