@@ -1,5 +1,5 @@
 import { test, expect } from './fixtures';
-import { createCustomer } from './factories/customer';
+import { createCustomer, type Customer } from './factories/customer';
 
 test('user can complete a purchase', { tag: ['@smoke', '@regression'] }, async ({ inventoryPage, cartPage, checkoutPage }) => {
 
@@ -26,3 +26,24 @@ test('user can complete a purchase', { tag: ['@smoke', '@regression'] }, async (
     await expect(checkoutPage.completeHeader).toHaveText('Thank you for your order!');
   });
 });
+
+const invalidCases: { name: string; overrides: Partial<Customer>; message: string }[] = [
+  { name: 'first name', overrides: { firstName: '' }, message: 'Error: First Name is required' },
+  { name: 'last name', overrides: { lastName: '' }, message: 'Error: Last Name is required' },
+  { name: 'postal code', overrides: { postalCode: '' }, message: 'Error: Postal Code is required' },
+];
+
+for (const row of invalidCases) {
+  test(`checkout without ${row.name} shows an error`, { tag: '@regression' }, async ({ inventoryPage, cartPage, checkoutPage }) => {
+    const customer = createCustomer(row.overrides);
+
+    await inventoryPage.addProduct('sauce-labs-backpack');
+    await inventoryPage.openCart();
+    await cartPage.startCheckout();
+    await checkoutPage.fillCustomerDetails(customer.firstName, customer.lastName, customer.postalCode);
+
+    await expect(checkoutPage.errorMessage).toHaveText(row.message);
+    await expect(checkoutPage.title).toHaveText('Checkout: Your Information');
+  });
+
+}
