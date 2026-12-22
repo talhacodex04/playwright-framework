@@ -58,6 +58,8 @@ npm run test:regression                # full regression suite
 npx playwright show-report             # open the last HTML report
 ```
 
+Pull requests run the internal tests. The external tests run daily in a separate workflow and can also be started manually.
+
 Test reports are written to playwright-report/ (HTML) and reports/junit.xml (JUnit).
 
 ### Code quality
