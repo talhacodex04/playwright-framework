@@ -58,6 +58,8 @@ npm run test:regression                # full regression suite
 npx playwright show-report             # open the last HTML report
 ```
 
+Test reports are written to playwright-report/ (HTML) and reports/junit.xml (JUnit).
+
 ### Code quality
 
 ```bash
