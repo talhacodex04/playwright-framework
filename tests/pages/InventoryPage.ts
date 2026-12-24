@@ -9,6 +9,8 @@ export class InventoryPage {
   readonly cartBadge: Locator;
   readonly menuButton: Locator;
   readonly logoutLink: Locator;
+  readonly itemNames: Locator;
+
 
   constructor(page: Page) {
     this.page = page;
@@ -19,6 +21,8 @@ export class InventoryPage {
     this.cartBadge = page.getByTestId('shopping-cart-badge');
     this.menuButton = page.getByRole('button', { name: 'Open Menu' });
     this.logoutLink = page.getByTestId('logout-sidebar-link');
+    this.itemNames = page.getByTestId('inventory-item-name');
+
   }
 
   async addProduct(productId: string) {
