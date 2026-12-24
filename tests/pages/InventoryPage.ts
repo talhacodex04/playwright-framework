@@ -29,6 +29,10 @@ export class InventoryPage {
     await this.page.getByTestId(`add-to-cart-${productId}`).click();
   }
 
+  async openProduct(name: string) {
+    await this.itemNames.filter({ hasText: name }).click();
+  }
+
   async sortBy(option: string) {
     await this.sortDropdown.selectOption(option);
   }
