@@ -29,6 +29,10 @@ export class InventoryPage {
     await this.page.getByTestId(`add-to-cart-${productId}`).click();
   }
 
+  async removeProduct(productId: string) {
+    await this.page.getByTestId(`remove-${productId}`).click();
+  }
+
   async openProduct(name: string) {
     await this.itemNames.filter({ hasText: name }).click();
   }
