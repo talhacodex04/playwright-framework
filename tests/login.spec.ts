@@ -41,3 +41,9 @@ for (const row of invalidLogins) {
     await expect(loginPage.loginButton).toBeVisible();
   });
 }
+
+test('products page cannot be opened without logging in', { tag: '@regression' }, async ({ page, loginPage }) => {
+  await page.goto('/inventory.html');
+  await expect(loginPage.errorMessage).toHaveText("Epic sadface: You can only access '/inventory.html' when you are logged in.");
+  await expect(loginPage.loginButton).toBeVisible();
+});

@@ -47,3 +47,57 @@ for (const row of invalidCases) {
   });
 
 }
+
+test('checkout overview shows the item total, tax and total', { tag: '@regression' }, async ({ inventoryPage, cartPage, checkoutPage }) => {
+  const customer = createCustomer();
+
+  await inventoryPage.addProduct('sauce-labs-backpack');
+  await inventoryPage.addProduct('sauce-labs-bike-light');
+  await inventoryPage.openCart();
+  await cartPage.startCheckout();
+  await checkoutPage.fillCustomerDetails(customer.firstName, customer.lastName, customer.postalCode);
+
+  await expect(checkoutPage.itemTotal).toHaveText('Item total: $39.98');
+  await expect(checkoutPage.tax).toHaveText('Tax: $3.20');
+  await expect(checkoutPage.total).toHaveText('Total: $43.18');
+});
+
+test('cancelling on the information step returns to the cart', { tag: '@regression' }, async ({ inventoryPage, cartPage, checkoutPage }) => {
+  await inventoryPage.addProduct('sauce-labs-backpack');
+  await inventoryPage.openCart();
+  await cartPage.startCheckout();
+  await expect(checkoutPage.title).toHaveText('Checkout: Your Information');
+  await checkoutPage.cancel();
+
+  await expect(cartPage.title).toHaveText('Your Cart');
+  await expect(cartPage.itemNames).toHaveText('Sauce Labs Backpack');
+});
+
+test('cancelling on the overview step returns to the products and keeps the cart', { tag: '@regression' }, async ({ inventoryPage, cartPage, checkoutPage }) => {
+  const customer = createCustomer();
+
+  await inventoryPage.addProduct('sauce-labs-backpack');
+  await inventoryPage.openCart();
+  await cartPage.startCheckout();
+  await checkoutPage.fillCustomerDetails(customer.firstName, customer.lastName, customer.postalCode);
+  await expect(checkoutPage.title).toHaveText('Checkout: Overview');
+  await checkoutPage.cancel();
+
+  await expect(inventoryPage.title).toHaveText('Products');
+  await expect(inventoryPage.cartBadge).toHaveText('1');
+});
+
+test('completing an order empties the cart', { tag: '@regression' }, async ({ inventoryPage, cartPage, checkoutPage }) => {
+  const customer = createCustomer();
+
+  await inventoryPage.addProduct('sauce-labs-backpack');
+  await expect(inventoryPage.cartBadge).toHaveText('1');
+  await inventoryPage.openCart();
+  await cartPage.startCheckout();
+  await checkoutPage.fillCustomerDetails(customer.firstName, customer.lastName, customer.postalCode);
+  await checkoutPage.finishOrder();
+  await checkoutPage.backHome();
+
+  await expect(inventoryPage.title).toHaveText('Products');
+  await expect(inventoryPage.cartBadge).toHaveCount(0);
+});
