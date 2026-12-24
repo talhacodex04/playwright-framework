@@ -10,6 +10,10 @@ export class CheckoutPage {
   readonly finishButton: Locator;
   readonly completeHeader: Locator;
   readonly errorMessage: Locator;
+  readonly cancelButton: Locator;
+  readonly itemTotal: Locator;
+  readonly tax: Locator;
+  readonly total: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -21,6 +25,10 @@ export class CheckoutPage {
     this.finishButton = page.getByTestId('finish');
     this.completeHeader = page.getByTestId('complete-header');
     this.errorMessage = page.getByTestId('error');
+    this.cancelButton = page.getByTestId('cancel');
+    this.itemTotal = page.getByTestId('subtotal-label');
+    this.tax = page.getByTestId('tax-label');
+    this.total = page.getByTestId('total-label');
   }
 
   async fillCustomerDetails(firstName: string, lastName: string, postalCode: string) {
@@ -32,5 +40,9 @@ export class CheckoutPage {
 
   async finishOrder() {
     await this.finishButton.click();
+  }
+
+  async cancel() {
+    await this.cancelButton.click();
   }
 }
