@@ -96,8 +96,10 @@ test('completing an order empties the cart', { tag: '@regression' }, async ({ in
   await cartPage.startCheckout();
   await checkoutPage.fillCustomerDetails(customer.firstName, customer.lastName, customer.postalCode);
   await checkoutPage.finishOrder();
-  await checkoutPage.backHome();
 
-  await expect(inventoryPage.title).toHaveText('Products');
+  await expect(checkoutPage.completeHeader).toHaveText('Thank you for your order!');
   await expect(inventoryPage.cartBadge).toHaveCount(0);
+  await inventoryPage.openCart();
+  await expect(cartPage.title).toHaveText('Your Cart');
+  await expect(cartPage.itemNames).toHaveCount(0);
 });

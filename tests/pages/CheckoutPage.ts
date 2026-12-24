@@ -11,7 +11,6 @@ export class CheckoutPage {
   readonly completeHeader: Locator;
   readonly errorMessage: Locator;
   readonly cancelButton: Locator;
-  readonly backHomeButton: Locator;
   readonly itemTotal: Locator;
   readonly tax: Locator;
   readonly total: Locator;
@@ -27,7 +26,6 @@ export class CheckoutPage {
     this.completeHeader = page.getByTestId('complete-header');
     this.errorMessage = page.getByTestId('error');
     this.cancelButton = page.getByTestId('cancel');
-    this.backHomeButton = page.getByTestId('back-to-products');
     this.itemTotal = page.getByTestId('subtotal-label');
     this.tax = page.getByTestId('tax-label');
     this.total = page.getByTestId('total-label');
@@ -46,9 +44,5 @@ export class CheckoutPage {
 
   async cancel() {
     await this.cancelButton.click();
-  }
-
-  async backHome() {
-    await this.backHomeButton.click();
   }
 }
