@@ -39,6 +39,7 @@ for (const row of invalidCases) {
 
     await inventoryPage.addProduct('sauce-labs-backpack');
     await inventoryPage.openCart();
+    await expect(cartPage.title).toHaveText('Your Cart');
     await cartPage.startCheckout();
     await checkoutPage.fillCustomerDetails(customer.firstName, customer.lastName, customer.postalCode);
 

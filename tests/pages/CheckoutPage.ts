@@ -1,4 +1,4 @@
-import { Page, Locator } from '@playwright/test';
+import { expect, Page, Locator } from '@playwright/test';
 
 export class CheckoutPage {
   readonly page: Page;
@@ -32,11 +32,16 @@ export class CheckoutPage {
   }
 
   async fillCustomerDetails(firstName: string, lastName: string, postalCode: string) {
-    await this.firstNameInput.fill(firstName);
-    await this.lastNameInput.fill(lastName);
-    await this.postalCodeInput.fill(postalCode);
+    await expect(async () => {
+        await this.firstNameInput.fill(firstName);
+        await this.lastNameInput.fill(lastName);
+        await this.postalCodeInput.fill(postalCode);
+        await expect(this.firstNameInput).toHaveValue(firstName, { timeout: 1000 });
+        await expect(this.lastNameInput).toHaveValue(lastName, { timeout: 1000 });
+        await expect(this.postalCodeInput).toHaveValue(postalCode, { timeout: 1000 });
+    }).toPass({ timeout: 15000 });
     await this.continueButton.click();
-  }
+}
 
   async finishOrder() {
     await this.finishButton.click();

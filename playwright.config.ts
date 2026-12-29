@@ -1,5 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 import 'dotenv/config';
+import { users } from './tests/users';
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -35,24 +36,31 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
-      name: 'api',
-      testDir: './tests/api',
-      use: { baseURL: process.env.API_BASE_URL ?? 'https://restful-booker.herokuapp.com' },
+        name: 'setup',
+        testMatch: '**/*.setup.ts',
     },
     {
-      name: 'chromium',
-      testIgnore: '**/api/**',
-      use: { ...devices['Desktop Chrome'] },
+        name: 'api',
+        testDir: './tests/api',
+        use: { baseURL: process.env.API_BASE_URL ?? 'https://restful-booker.herokuapp.com' },
     },
     {
-      name: 'firefox',
-      testIgnore: '**/api/**',
-      use: { ...devices['Desktop Firefox'] },
+        name: 'chromium',
+        testIgnore: '**/api/**',
+        dependencies: ['setup'],
+        use: { ...devices['Desktop Chrome'], storageState: users.standard.stateFile },
     },
     {
-      name: 'webkit',
-      testIgnore: '**/api/**',
-      use: { ...devices['Desktop Safari'] },
+        name: 'firefox',
+        testIgnore: '**/api/**',
+        dependencies: ['setup'],
+        use: { ...devices['Desktop Firefox'], storageState: users.standard.stateFile },
+    },
+    {
+        name: 'webkit',
+        testIgnore: '**/api/**',
+        dependencies: ['setup'],
+        use: { ...devices['Desktop Safari'], storageState: users.standard.stateFile },
     },
   ],
 });
