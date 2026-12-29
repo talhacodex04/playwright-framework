@@ -8,7 +8,7 @@ End-to-end test automation framework built with Playwright and TypeScript, with 
 - [x] CI on every push and pull request (GitHub Actions)
 - [x] Fixtures and page objects
 - [x] Linting and type checking
-- [ ] API testing and network mocking
+- [x] API testing and network mocking
 - [ ] Authentication with reusable storage state
 - [ ] Sharded runs with a merged report
 - [ ] Visual and accessibility checks
@@ -51,6 +51,7 @@ cp .env.example .env
 npx playwright test                    # all tests, all browsers
 npx playwright test --ui               # interactive UI mode
 npx playwright test --project=chromium # one browser only
+npx playwright test --project=api      # API tests only, no browser
 npm run test:internal                  # tests that do not use third-party sites
 npm run test:external                  # tests that use third-party test pages
 npm run test:smoke                     # critical checks only
