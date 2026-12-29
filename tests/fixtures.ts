@@ -19,9 +19,8 @@ export const test = base.extend<MyFixtures>({
     await use(new LoginPage(page));
   },
 
-  loggedInPage: async ({ page, loginPage }, use) => {
-    await loginPage.goto();
-    await loginPage.login('standard_user', 'secret_sauce');
+  loggedInPage: async ({ page }, use) => {
+    await page.goto('/inventory.html');
     await expect(page).toHaveURL(/inventory\.html/);
     await use(page);
   },

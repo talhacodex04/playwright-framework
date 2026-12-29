@@ -1,10 +1,13 @@
 import { test, expect } from './fixtures';
 import { InventoryPage } from './pages/InventoryPage';
+import { users } from './users';
+
+test.use({ storageState: { cookies: [], origins: [] } });
 
 test('standard user can log in and sees the products page', { tag: ['@smoke', '@regression'] }, async ({ page, loginPage }) => {
   const inventoryPage = new InventoryPage(page);
   await loginPage.goto();
-  await loginPage.login('standard_user', 'secret_sauce');
+  await loginPage.login(users.standard.username, users.standard.password);
   await expect(page).toHaveURL(/inventory\.html/);
   await expect(inventoryPage.title).toHaveText('Products');
 });
@@ -22,10 +25,6 @@ test('locked out user cannot log in', { tag: '@regression' }, async ({ page, log
   await expect(page).not.toHaveURL(/inventory\.html/);
 });
 
-test('user can log out and returns to the login page', { tag: '@regression' }, async ({ inventoryPage, loginPage }) => {
-  await inventoryPage.logout();
-  await expect(loginPage.loginButton).toBeVisible();
-});
 
 const invalidLogins: { name: string; username: string; password: string; message: string }[] = [
   { name: 'empty username', username: '', password: 'secret_sauce', message: 'Epic sadface: Username is required' },

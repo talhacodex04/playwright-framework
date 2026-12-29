@@ -9,7 +9,7 @@ End-to-end test automation framework built with Playwright and TypeScript, with 
 - [x] Fixtures and page objects
 - [x] Linting and type checking
 - [x] API testing and network mocking
-- [ ] Authentication with reusable storage state
+- [x] Authentication with reusable storage state
 - [ ] Sharded runs with a merged report
 - [ ] Visual and accessibility checks
 - [ ] AI-assisted test generation and maintenance
@@ -45,6 +45,8 @@ cp .env.example .env
 
 `BASE_URL` is optional. It defaults to `https://www.saucedemo.com`.
 
+Set `STANDARD_USER_PASSWORD` and `VISUAL_USER_PASSWORD` in `.env`. In CI they come from repository secrets.
+
 ## Run tests
 
 ```bash
@@ -58,6 +60,8 @@ npm run test:smoke                     # critical checks only
 npm run test:regression                # full regression suite
 npx playwright show-report             # open the last HTML report
 ```
+
+The tests log in once per user before the run and reuse the saved login.
 
 Pull requests run the internal tests. The external tests run daily in a separate workflow and can also be started manually.
 

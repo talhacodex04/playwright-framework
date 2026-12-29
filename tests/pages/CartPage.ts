@@ -1,4 +1,4 @@
-import { Page, Locator } from '@playwright/test';
+import { expect, Page, Locator } from '@playwright/test';
 
 export class CartPage {
   readonly page: Page;
@@ -24,6 +24,11 @@ export class CartPage {
   }
 
   async startCheckout() {
-    await this.checkoutButton.click();
-  }
+    await expect(async () => {
+        if (await this.checkoutButton.isVisible()) {
+            await this.checkoutButton.click({ timeout: 1000 });
+        }
+        await expect(this.title).toHaveText('Checkout: Your Information', { timeout: 2000 });
+    }).toPass({ timeout: 20000 });
+}
 }

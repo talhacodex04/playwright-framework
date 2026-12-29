@@ -18,6 +18,9 @@ jobs:
       run: npx playwright install --with-deps
     - name: Run external tests
       run: npm run test:external
+      env:
+        STANDARD_USER_PASSWORD: ${{ secrets.STANDARD_USER_PASSWORD }}
+        VISUAL_USER_PASSWORD: ${{ secrets.VISUAL_USER_PASSWORD }}
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
       with:
